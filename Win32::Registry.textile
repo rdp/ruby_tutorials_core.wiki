@@ -10,7 +10,6 @@ end
 
 which results in
 <pre><code>
-
 CLASSPATH
 1
 ComSpec

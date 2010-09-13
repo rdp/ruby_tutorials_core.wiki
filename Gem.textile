@@ -17,3 +17,8 @@ Gem::Specification.new do |s|
 end
 </code></pre>
 or "another example":http://github.com/eventmachine/evma_httpserver/blob/master/eventmachine_httpserver.gemspec
+
+h1. How to install different versions of gems depending on which version of ruby the installee is using.
+
+Here's an "example":http://github.com/mark-moseley/ruby-debug-ide/blob/master/ext/mkrf_conf.rb
+From "this thread":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/1f575f354beeba23

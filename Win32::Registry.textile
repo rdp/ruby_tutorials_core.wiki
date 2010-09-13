@@ -3,6 +3,7 @@ h1. how to do a simple query:
 <pre><code>
 require 'win32/registry'
 keyname= "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment"
+access = Win32::Registry::KEY_ALL_ACCESS
 Win32::Registry::HKEY_LOCAL_MACHINE.open(keyname, access) do |reg|; 
   reg.each{|k, v| puts k, v}
 end

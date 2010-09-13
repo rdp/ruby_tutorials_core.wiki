@@ -1,4 +1,4 @@
-h1. How to tell if you're on windows
+h1. How to really tell if you're on windows
 
 <pre><code>
 require 'rbconfig'

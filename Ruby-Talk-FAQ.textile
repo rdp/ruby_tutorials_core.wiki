@@ -1,0 +1,43 @@
+h1. FAQ
+
+Welcome to the list of Frequently Asked Questions on the ruby-talk "mailing list":http://www.ruby-forum.com/forum/4 !  Feel free to add to it!
+
+"What are the ruby-talk best practices/guidelines":#best_practices?
+"How do I convert a ruby script into a distributable executable?":#ruby_to_exe
+"What is the best Ruby GUI framework":#ruby_guis?
+"What is the best editor for Ruby":#best_editor?
+"Ruby should do X!":#should_do_x
+
+h3(#best_practices). What are the ruby-talk best practices/guidelines?
+* Some "Ruby talk Posting Best Practices":http://blog.rubybestpractices.com/posts/jamesbritt/and_your_Mom_too.html
+
+h3. I have a question about Ruby-on-Rails, Watir, or some other framework written in Ruby.
+* You will most likely get a more qualified response from the project-specific mailing lists or forums than on the ruby-talk mailing list. The ruby-talk mailing list focuses on the Ruby programming language itself. Check the projects homepage for details about where to get help.
+
+h3(#ruby_to_exe). How do I convert a ruby script into a distributable executable?
+"Ocra":http://ocra.rubyforge.org/ is often recommended for Windows user. The old way is "rubyscript2exe", but in not updated for newer Ruby versions. "crate" is theoretically cross platform (and often recommended for linux) ["1":http://www.ruby-forum.com/topic/190656 "2":http://www.ruby-forum.com/topic/166229].  exerb is another windows based packager.  "rawr":http://rawr.rubyforge.org/ is a distributor for jruby.  If you just wish to distribute your ruby code to other developers then you could also  distribute it as a gem.
+
+h3. Is there an updated One Click Installer for Windows users?
+* "Ruby Installer":http://rubyinstaller.org/ is the successor to the One-Click Installer. Release candidates of newer Ruby versions are available for download. While they are not directly compatible with the old One-Click Installer, they are generally stable for most uses.
+
+h3(#best_editor). What is the best editor for Ruby?
+* "see this thread":http://www.ruby-forum.com/topic/183762
+
+"here":https://spreadsheets.google.com/ccc?key=0Al_hzYODcgxwdG9tUFhqcVVoUDVaLTlqT2YtNjV1N0E&hl=en is a list comparing some
+
+h3(#ruby_guis). What is the best Ruby GUI framework?
+* See the "Ruby GUI comparison":http://wiki.github.com/rdp/ruby_talk_faq/ruby-gui-toolkit-comparison
+
+h3(#should_do_x). Ruby should do X!
+* Please read "this post":http://onestepback.org/index.cgi/Tech/Ruby/WritingRcrs.rdoc for an intro to writing RCR's.  I would note that the latest way to submit an RCR is to just submit it to the ruby-core mailing list and/or create a RedMine ticket.  Typically I would recommend discussing it on ruby-talk first, as well.
+
+Instructions on "how to submit a patch":http://www.ruby-lang.org/en/community/ruby-core/
+
+h3. What are closures?
+* See "Closures in Ruby":http://innig.net/software/ruby/closures-in-ruby.rb
+
+h3. Why does ruby's comparison with floats fail?
+
+* because floats are by default slightly "imprecise":http://www.ruby-forum.com/topic/202185#880610
+
+Note: this is not the first ruby faq.   Take a step back in history and see "the original":http://rubyhacker.com/clrFAQ.html

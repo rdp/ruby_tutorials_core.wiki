@@ -21,6 +21,7 @@ or "another example":http://github.com/eventmachine/evma_httpserver/blob/master/
 h1. How to install different versions of gems depending on which version of ruby the installee is using.
 
 Here's an example: create file ext/mkrf_conf.rb
+
 <pre><code>
   require 'rubygems'
   require 'rubygems/command.rb'

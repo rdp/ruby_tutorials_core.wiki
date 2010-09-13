@@ -1,0 +1,5 @@
+There's a pretty good tutorials "here":http://www.tutorialspoint.com/ruby/ruby_tk_guide.htm
+
+I would note that Tk (at least with 1.8) does *not* have a standard look and feel.
+
+A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_faq/ruby-gui

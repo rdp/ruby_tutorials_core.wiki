@@ -7,7 +7,7 @@ h3. FXRuby
 
 h3. qtRuby
 * QtRuby gives you Ruby bindings to the Qt toolkit (the one used in the KDE desktop system). 
-* Advantages: has a book.  Gets some rave reviews.
+* Advantages: has a book.  Gets some rave reviews from ruby users.  Has qt designer for help designing.
 * Disadvantages: While a gem is available for the Windows installation,  only source code is available for other platforms.
 
 h3. Shoes
@@ -20,8 +20,10 @@ h3. Tk
 * Has Ruby-DSL for interface declaration.
 * When you install Ruby from source code, you need to be sure you also have the Tk dependencies and make sure the compilation settings include Tk.
 
+
 Example project: "arcadia":http://github.com/angal/arcadia
 "more information":http://wiki.github.com/rdp/ruby_tutorials_core/tk
+"a tk designer":http://www.eggheadcafe.com/software/aspnet/35719090/ann-design-tool-jeszra-01-for-ruby-tk.aspx
 
 h3. wxRuby
 * wxRuby is a binding for the cross-platform wxWidgets C++ GUI toolkit, which lets you create native-looking desktop applications. It is available for installation as a gem.
@@ -58,7 +60,7 @@ h3. input_form
 
 h3. Swing wrappers
 
-* Advantages: Swing is built in to the JRI
+* Advantages: Swing is built in to the JRI.  You can also create the UI using a traditional java visual develop, then use it in Ruby.
 * Disadvantages: Some wrappers libraries are a little rough
 
 h3. Cheri

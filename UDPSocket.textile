@@ -24,7 +24,10 @@ BasicSocket.do_not_reverse_lookup = true
 # Create socket and bind to address
 UDPSock = UDPSocket.new
 UDPSock.bind(addr[0], addr[1])
-data, addr = UDPSock.recvfrom(1024) # if this number is too low it will drop the larger packets and never give them to you
+data, addr = UDPSock.recvfrom(1024) 
+# if this number (1024) is too low it will drop the larger packets and never give them to you
 puts "From addr: '%s', msg: '%s'" % [addr[0], data]
 UDPSock.close
 </code></pre>
+
+originally a port from an example: http://www.experts-exchange.com/Programming/Programming_Languages/Python/Q_21995292.html

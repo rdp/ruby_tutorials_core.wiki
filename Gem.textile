@@ -1,0 +1,7 @@
+h1. How to display text to the end user after a gem is installed.
+
+<pre><code>
+Gem::Specification.new do |s|
+ s. post_install_message  = "Enjoy my gem!"
+end
+</code></pre>

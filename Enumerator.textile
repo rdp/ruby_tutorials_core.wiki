@@ -7,7 +7,7 @@ There are several different ways in which an Enumerator can be used:
 
 h2. 1. As a proxy for "each"
 
-This is the first way of using Enumerator, introduced in ruby 1.8. It solves the following problem: Enumerable methods like #map and #select call #each on your object, but what if you want to iterate using some other method such as #each_byte?
+This is the first way of using Enumerator, introduced in ruby 1.8. It solves the following problem: Enumerable methods like #map and #select call #each on your object, but what if you want to iterate using some other method such as #each_byte or #each_with_index?
 
 An Enumerator is a simple proxy object which takes a call to #each and redirects it to a different method on the underlying object.
 
@@ -89,7 +89,18 @@ h1. Lazy evaluation
 
 In an Enumerator with a block, the target being yielded to is passed as an explicit parameter. This makes it possible to set up a chain of method calls so that each value is passed left-to-right along the whole chain, rather than building up intermediate arrays of values at each step.
 
-A small sprinkling of magic enables this:
+The basic pattern is an Enumerator with a block which processes input values and yields (zero or more) output values for each one.
+
+<pre>
+  Enumerator.new do |y|
+    source.each do |input|     # filter INPUT
+      ...
+      y.yield output           # filter OUTPUT
+    end
+  end
+</pre>
+
+So let's wrap this in a convenience method:
 
 <pre>
 class Enumerator

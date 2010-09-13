@@ -1,1 +1,0 @@
-Welcome to the ruby_tutorials_core wiki!

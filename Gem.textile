@@ -2,7 +2,7 @@ h1. How to display text to the end user after a gem is installed.
 
 <pre><code>
 Gem::Specification.new do |s|
- s. post_install_message  = "Enjoy my gem!"
+ s.post_install_message  = "Enjoy my gem!"
 end
 </code></pre>
 or "another example":http://github.com/tablatom/rubydoctest/blob/master/rubydoctest.gemspec
@@ -11,6 +11,7 @@ h1. How to set the main page for rdocs of a gem
 
 <pre><code>
 Gem::Specification.new do |s|
+  ...
   s.rdoc_options = ["--title", "EventMachine", "--main", "README", "--line-numbers"]
   s.extra_rdoc_files = ["README", "RELEASE_NOTES", "COPYING", "GNU", "LEGAL", "TODO"]
 end

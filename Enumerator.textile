@@ -1,23 +1,32 @@
 h1. Description
 
-An Enumerator is a way of running a block such that it can return several different values, but one at a time, pausing between each.
+An Enumerator is a way of running a block such that it can yield a series of different values to another block.
 
-Here's an example
+In its simplest form, it just yields the values directly into another block, and when that block returns the enumerator continues. Here is an example:
 
 <pre>
 block =  Enumerator.new {|g| g.yield 1; g.yield 2; g.yield 3}
 
-for item in block.next
+block.each do |item|
   puts item
 end
-
 </pre>
 
-In 1.8, this is accomplished by creating a continuation that iterates through the block. In 1.9, it is accomplished by creating a fiber underneath that iterates through the block (more efficient).
+You either need ruby 1.9 for this, or ruby 1.8 with the facets library (lib/more/facets/enumerator.rb)
 
-1.9 also made enumerator's easier to create--the enumerators can take a block (as above), and the class is now a "root" class instead of being Enumerable::Enumerator.
+The Enumerator object is started with a call to #each, and it yields back into the caller. This form does not require any fancy language features such as continuations or fibers - think of "g.yield" as a wrapper around "blk.call".
 
-The Enumerator class in 1.9 replaces a "generator" class (require 'generator.rb') in 1.9 which did essentially the same thing as what the new Enumerator class does.
+There is a subtly different way of invoking an Enumerator which switches flow of control back and forth: you "pull" values from it on request, rather than letting it "push" them to you.
+
+<pre>
+block =  Enumerator.new {|g| g.yield 1; g.yield 2; g.yield 3}
+
+while item = block.next
+  puts item
+end
+</pre>
+
+This is implemented in ruby 1.9 using Fibers. It replaces a "Generator" class (require 'generator.rb') in 1.8 which did essentially the same thing, using Continuations.
 
 h1. Kernel#enum_for
 
@@ -61,8 +70,6 @@ from "here":http://anthonylewis.com/2007/11/09/ruby-generators/
 h1. Chaining enumerators
 
 If you chain enumerators, it allows the code to "flow through" the enumerators, theoretically enabling you to skip temporary array creation.  This is possible in 1.8 and 1.9 (see denumerator in the facets library), and http://redmine.ruby-lang.org/issues/show/707
-
-It is true that using generators in 1.8 is not efficient, because generators use continuations to work.
 
 h1. Instant enumerators
 

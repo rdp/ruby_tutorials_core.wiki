@@ -9,3 +9,8 @@ To add a tutorial just create a new section with an h1 headers
 description and then write your text and surround your code with
 </pre>
 &lt;pre&gt;...&lt;/pre&gt;
+
+
+There are also "core ri docs":http://rubydoc.ruby-forum.com 
+
+and "gem doc tutorials":http://wiki.github.com/rogerdpack/ruby_gem_code_tutorials

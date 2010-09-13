@@ -8,9 +8,9 @@ h2. Look and Feel
 
 The "look and feel" of your Tk application depends on the version of the Tk library your Ruby interpreter is linked against:
 
-* Tk 8.4 and below is notorious for its "ugly" look. The widgets have the outdated Motif look and feel, and, on Unix-based systems[1], bitmap fonts are used.
+* *Tk 8.4* and below is notorious for its "ugly" look. The widgets have the outdated Motif look and feel, and, on Unix-based systems[1], bitmap fonts are used.
 
-* Tk 8.5 and above look more modern. It is shipped with the Tile theming engine[2], and widgets now look native to the hosting platform[3]. On Unix-based systems outline fonts are now used.
+* *Tk 8.5* and above look more modern. It is shipped with the Tile theming engine[2], and widgets now look native to the hosting platform[3].  On Unix-based systems outline fonts are now used.
 
 h2. Availability
 
@@ -24,6 +24,6 @@ notextile. <hr>
 
 fn1. "on X-Window systems", to be exact.
 
-fn2. This theming engine can be installed on older Tk libraries.
+fn2. The Tile theming engine can be installed on older Tk 8.x libraries as well.
 
 fn3. Though you may have to "turn on" this feature(?).

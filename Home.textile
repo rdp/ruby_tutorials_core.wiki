@@ -1,4 +1,4 @@
-Welcome to the ruby_code_tutorials wiki!
+This project's focus is to contain code examples to help enrich the ri of the core classes--please add some and see them
 
 Add in here to this wiki code tutorials under the appropriate class name.  The code will be periodically parsed out, packaged into a gem which you can install and then reference alongside the core classes by running gem server or "bdoc":http://github.com/manalang/bdoc
 

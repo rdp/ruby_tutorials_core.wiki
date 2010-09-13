@@ -78,13 +78,13 @@ h4. "Neurogami::SwingSet":http://neurogami.github.com/swingset
 
 "Neurogami::SwingSet":http://neurogami.github.com/swingset
 
-h3. Eclipse GUI framework (swt) wrapper.
+h3. SWT
 
-This is a competitor to swing, in the java world, and can be wrapped in Ruby.
+This is a competitor to Swing, in the Java world, and can be transparently used from JRuby.
 A project using it that is pretty complete is "http://redcareditor.com"
 
-* Advantages: Fairly mature, great fit for building editors (of course), has native look and feel.
-* Disadvantages: 
+* Advantages: Mature (used by Eclipse and supported), uses native widgets for the most part (like wxWidgets), cross platform. Extensive Java documentation around the toolkit.
+* Disadvantages: Jars must be bundled for cross platform deployment. No documentation on how to use from Ruby.
 
 h3. limelight
 

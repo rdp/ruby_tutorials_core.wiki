@@ -51,3 +51,27 @@ Here's an example: create file ext/mkrf_conf.rb
 h2. How to install a gem programmatically
 
 see above.
+
+h2. How to run configure from within an extconf.rb
+
+Here's an example, from rice's extconf.rb
+
+<pre>
+require 'rbconfig'
+require 'rubygems'
+require 'ruby/lib/version.rb'
+
+gem_name = "rice-#{Rice::VERSION}"
+prefix_dir = File.join(Gem.default_dir, "gems", gem_name, "ruby", "lib")
+with_ruby = File.join(Config::CONFIG["bindir"], Config::CONFIG["RUBY_INSTALL_NAME"])
+
+other_opts = ""
+env = ""
+
+if RUBY_PLATFORM =~ /darwin10/
+  other_opts = "--disable-dependency-tracking"
+  env = "ARCHFLAGS='-arch x86_64'"
+end
+
+system "#{env} ./configure --with-ruby=#{with_ruby} --prefix=#{prefix_dir} #{other_opts}"
+</pre>

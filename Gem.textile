@@ -6,3 +6,13 @@ Gem::Specification.new do |s|
 end
 </code></pre>
 or "another example":http://github.com/tablatom/rubydoctest/blob/master/rubydoctest.gemspec
+
+h1. How to set the main page for rdocs of a gem
+
+<pre><code>
+Gem::Specification.new do |s|
+  s.rdoc_options = ["--title", "EventMachine", "--main", "README", "--line-numbers"]
+  s.extra_rdoc_files = ["README", "RELEASE_NOTES", "COPYING", "GNU", "LEGAL", "TODO"]
+end
+</code></pre>
+or "another example":http://github.com/eventmachine/evma_httpserver/blob/master/eventmachine_httpserver.gemspec

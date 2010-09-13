@@ -1,0 +1,30 @@
+h1. UDP broadcast example
+
+Make sure you set @BasicSocket.do_not_reverse_lookup = true@ if you are on windows!
+
+<pre><code>
+# sender
+require 'socket'
+#addr = ('localhost', 33333) # localhost, port
+#addr = ('127.0.0.1', 33333) # localhost explicitly
+#addr = ('xyz', 33333)       # explicit computer
+addr = ['<broadcast>', 33333]# broadcast address
+#addr = ('255.255.255.255', 33333) # broadcast address explicitly [might not work ?]
+#addr = ['127.0.0.255', 33333] # ??
+UDPSock = UDPSocket.new
+UDPSock.setsockopt(Socket::SOL_SOCKET, Socket::SO_BROADCAST, true)
+data = 'I sent this'
+UDPSock.send(data, 0, addr[0], addr[1])
+UDPSock.close
+
+Receiver:
+require 'socket'
+addr = ['0.0.0.0', 33333]  # host, port
+BasicSocket.do_not_reverse_lookup = true
+# Create socket and bind to address
+UDPSock = UDPSocket.new
+UDPSock.bind(addr[0], addr[1])
+data, addr = UDPSock.recvfrom(1024) # if this number is too low it will drop the larger packets and never give them to you
+puts "From addr: '%s', msg: '%s'" % [addr[0], data]
+UDPSock.close
+</code></pre>

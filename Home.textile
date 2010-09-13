@@ -11,4 +11,4 @@ description and then write your text and surround your code with
 &lt;pre&gt;...&lt;/pre&gt;
 
 
-There are also "core ri docs":http://rubydoc.ruby-forum.com "gem doc tutorials":http://wiki.github.com/rogerdpack/ruby_gem_code_tutorials , and even "java doc tutorials":http://wiki.github.com/rogerdpack/java_code_tutorials
+There are also "core ri docs":http://rubydoc.ruby-forum.com , "gem doc tutorials":http://wiki.github.com/rogerdpack/ruby_gem_code_tutorials , and even "java doc tutorials":http://wiki.github.com/rogerdpack/java_code_tutorials

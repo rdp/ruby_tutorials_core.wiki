@@ -2,8 +2,9 @@ h1. use like a generator
 
 Enumerators are in 1.9 what generators were in 1.8 (in ruby core 1.8 there was a generator.rb file).
 
-They're related to blocks, but a little different.  They're something like frozen blocks.
-This example requires >= 1.8.7
+They're related to blocks, but a little different.  They're something like frozen blocks.  In 1.8.6 there was also a Kernel#enum_for method, which is also related somehow.
+
+This example requires >= 1.8.7 (possibly 1.9)
 
 <pre>require 'enumerator'
 

@@ -28,6 +28,7 @@ By default the "old" one click installer has the Tk binaries, however you'll sti
 
 If you're using the new "rubyinstaller" then for 1.8.6 this "might help":http://github.com/rdp/ruby_windows_tk or for 1.9 this "might help":http://github.com/rdp/tk_as_gem
 
+The hope is that future versions of rubyinstaller will come with the binaries built in, then the above work-arounds won't be necessary.
 
 h2. Alternatives
 

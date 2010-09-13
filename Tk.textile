@@ -20,10 +20,6 @@ h2. Availability
 
 If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/ if you're on windows.
 
-h3. Availability: for MS-WIndows
-
-Personal experience: I'm using RubyInstaller, and after installing ActiveState's package everything worked automatically just fine. Type @require 'tk'@ in your @irb@ to verify that your installation works.
-
 h2. Alternatives
 
 A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_talk_faq/ruby-gui-toolkit-comparison.

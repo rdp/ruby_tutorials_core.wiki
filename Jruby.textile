@@ -1,0 +1,9 @@
+h1. How to tell if you're on windows
+
+<pre><code>
+require 'rbconfig'
+RbConfig::CONFIG['host_os'] =~ /mswin|mingw/
+</code></pre>
+
+seems to be about the only way (known to work with 1.4.0, possibly not with earlier versions).
+"ref": http://www.ruby-forum.com/topic/197065#new

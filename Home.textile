@@ -8,4 +8,4 @@ To add a tutorial just create a new section with an h1 headers
 .h1 my section title
 description and then write your text and surround your code with
 </pre>
-&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;...&lt;/pre&gt;

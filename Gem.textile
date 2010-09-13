@@ -22,3 +22,4 @@ h1. How to install different versions of gems depending on which version of ruby
 
 Here's an "example":http://github.com/mark-moseley/ruby-debug-ide/blob/master/ext/mkrf_conf.rb
 From "this thread":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/1f575f354beeba23
+see "also":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/6a03451af53fb853/5d402de5b0da1adf?lnk=raot&pli=1

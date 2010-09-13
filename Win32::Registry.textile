@@ -86,3 +86,7 @@ name.write_s nil, "play with arcadia"
 dir = Win32::Registry::HKEY_LOCAL_MACHINE.create "Software\\classes\\*\\shell\\open_with_arcadia\\command"
 dir.write_s nil, %!"#{ruby}" "#{arcadia}" "%1"!
 </code></pre>
+
+h3. Related links
+
+http://rubyforge.org/snippet/detail.php?type=snippet&id=13

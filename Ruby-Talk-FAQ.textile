@@ -18,6 +18,8 @@ h3(#ruby_to_exe). How do I convert a ruby script into a distributable executable
 
 "Ocra":http://ocra.rubyforge.org/ is often recommended for Windows user. The old way is "rubyscript2exe", but in not updated for newer Ruby versions. "crate" is theoretically cross platform (and often recommended for linux) ["1":http://www.ruby-forum.com/topic/190656 "2":http://www.ruby-forum.com/topic/166229].  exerb is another windows based packager.  "rawr":http://rawr.rubyforge.org/ is a distributor for jruby.  If you just wish to distribute your ruby code to other developers then you could also  distribute it as a gem.
 
+Shoes (no unmaintained GUI framework) also allows packaging distributables for each OS.
+
 h3. Is there an updated One Click Installer for Windows users?
 * "Ruby Installer":http://rubyinstaller.org/ is the successor to the One-Click Installer. Release candidates of newer Ruby versions are available for download. While they are not directly compatible with the old One-Click Installer, they are generally stable for most uses.
 

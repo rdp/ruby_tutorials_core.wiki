@@ -61,4 +61,8 @@ This code is given in the "registry.rb":http://rubydoc.ruby-forum.com/src/ruby_t
   end
 </code></pre>
 
-Note that keys 
+h1. How to create
+
+<pre><code>
+ Win32::Registry::HKEY_LOCAL_MACHINE.create "software\\classes\\*\\shell\\abc"
+</code></pre>

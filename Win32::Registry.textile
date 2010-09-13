@@ -64,9 +64,10 @@ This code is given in the "registry.rb":http://rubydoc.ruby-forum.com/src/ruby_t
 h1. Win32::Registry.create
 
 <pre><code>
- Win32::Registry::HKEY_LOCAL_MACHINE.create "software\\classes\\*\\shell\\abc"
+ Win32::Registry::HKEY_LOCAL_MACHINE.create "software\\abc"
 </code></pre>
-Note also that you can do nested creates, like "software\\classes\\*\\shell\\abc\\subdir\\subdir"
+
+Note also that you can do nested creates in a single call, like "software\\classes\\*\\shell\\abc\\subdir\\subdir"
 
 h1. how to write default values:
 

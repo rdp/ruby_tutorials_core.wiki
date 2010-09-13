@@ -11,15 +11,17 @@ h3. qtRuby
 * Disadvantages: While a gem is available for the Windows installation,  only source code is available for other platforms.
 
 h3. Shoes
-* Advantages: cool graphics, control at a lower level, simple interface, can be used to distribute redistributables, used to have examples available.
-* Disadvantages: maintainer AWOL, still rough around the edges since it attempts to support so many platforms.  Lacks many of the more robust widgets common in other toolkits,
+
+"shoes":http://github.com/shoes/shoes was originally written by _why, and is now maintained by others. Its aim is to make ruby GUI development actually fun.
+
+* Advantages: cool graphics, control at a lower level, simple interface, can be used to distribute redistributables easily, used to have examples available.
+* Disadvantages: still a bit rough around the edges since it attempts to support so many platforms.  Lacks many of the more robust widgets common in other toolkits,
 
 h3. Tk
 * Advantages: Bindings are built-in to some ruby distros (most MRI ones).
 * Disadvantages: Non-native and dated look-and-feel.
 * Has Ruby-DSL for interface declaration.
 * When you install Ruby from source code, you need to be sure you also have the Tk dependencies and make sure the compilation settings include Tk.
-
 
 Example project: "arcadia":http://github.com/angal/arcadia
 "more information":http://wiki.github.com/rdp/ruby_tutorials_core/tk
@@ -115,12 +117,12 @@ h3. appcelerator
 "appcelerator":http://www.codestrong.com/titanium/guides/get_started/chapter_1/ (has ability to use ruby inline)
 "description":http://www.ruby-forum.com/topic/202402#881486
 
-h3. gestalt
-
-"gestalt":http://www.rubyflow.com/items/3000 allows you to run ruby in the browser instead of javascript (interface into silverlight apps).
-
 h3. anvil
 
 "anvil":http://www.rubyinside.com/interesting-ruby-tidbits-that-dont-need-separate-posts-13-689.html
 
 looks kind of dead, but aimed to have GUI-like rails programming.
+
+h3. Gestalt
+
+"gestalt":http://www.rubyflow.com/items/3000 allows you to run ruby in the browser instead of javascript (interface into silverlight apps). it also uses "silverlight":http://www.rubyinside.com/ironruby-silverlight-ruby-in-browser-3192.html

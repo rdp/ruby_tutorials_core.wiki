@@ -12,7 +12,7 @@ This is the first way of using Enumerator, introduced in ruby 1.8. It solves the
 An Enumerator is a simple proxy object which takes a call to #each and redirects it to a different method on the underlying object.
 
 <pre>
-require 'enumerator'   # needed in ruby 1.8 only
+require 'enumerator'   # needed in ruby <= 1.8.6 only
 
 src = "hello"
 puts src.enum_for(:each_byte).map { |b| "%02x" % b }.join(" ")

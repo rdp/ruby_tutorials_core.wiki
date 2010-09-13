@@ -5,3 +5,4 @@ Gem::Specification.new do |s|
  s. post_install_message  = "Enjoy my gem!"
 end
 </code></pre>
+or "another example":http://github.com/tablatom/rubydoctest/blob/master/rubydoctest.gemspec

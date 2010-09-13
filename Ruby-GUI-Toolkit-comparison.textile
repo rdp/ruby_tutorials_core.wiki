@@ -50,35 +50,39 @@ h2. Jruby toolkits
 
 ** Note that you can use the "Rawr":http://rawr.rubyforge.org  tool to cross-platform package any jruby application so that it includes all the code plus JRuby.  The only real external dependency when using jruby+rawr is Java.  Also working with jruby might integrate well with editing using NetBeans editor.
 
-h3. Monkeybars
-* Advantages: JRuby, so cross platform, fully threaded; JRuby aps tend to be faster than MRI Ruby apps.
-* Disadvantages: 
-
-h3. input_form
-
-"input_form":http://github.com/rogergl/input_form has as its goal simplifying user interaction through forms, such as i18m, etc.
-
 h3. Swing wrappers
 
-* Advantages: Swing is built in to the JRI.  You can also create the UI using a traditional java visual develop, then use it in Ruby.
+* Advantages: Swing is built in to the JRI.  You can also create the UI using a traditional java visual developer, like NetBeans, then use it in Ruby.
 * Disadvantages: Some wrappers libraries are a little rough
-
-h3. Cheri
-
-Cheri is a jruby swing "builder framework":http://cheri.rubyforge.org/
-
-h3. "Neurogami::SwingSet":http://neurogami.github.com/swingset
 
 h4. raw swing
 
 You don't have to use any toolkit to use swing.  Here's a "simple swing circle with dots":http://www.ruby-forum.com/topic/211827#920652
 
+h4. Monkeybars
+
+* Advantages: JRuby, so cross platform, fully threaded; JRuby aps tend to be faster than MRI Ruby apps.
+* Disadvantages: 
+
+h4. input_form
+
+"input_form":http://github.com/rogergl/input_form has as its goal simplifying user interaction through forms, such as i18m, etc.
+
+h4. Cheri
+
+Cheri is a jruby swing "builder framework":http://cheri.rubyforge.org/
+
+h4. "Neurogami::SwingSet":http://neurogami.github.com/swingset
+
+"Neurogami::SwingSet":http://neurogami.github.com/swingset
+
 h3. Eclipse GUI framework (swt) wrapper.
+
+This is a competitor to swing, in the java world, and can be wrapped in Ruby.
+A project using it that is pretty complete is "http://redcareditor.com"
 
 * Advantages: Fairly mature, great fit for building editors (of course), has native look and feel.
 * Disadvantages: 
-
-A demo project using it pretty complete is "http://redcareditor.com"
 
 h3. limelight
 
@@ -86,7 +90,7 @@ h3. limelight
 
 h3. profligacy
 
-"profligacy":http://ihate.rubyforge.org/profligacy/ designs to make creating jruby GUI's quite trivial.
+"profligacy":http://ihate.rubyforge.org/profligacy/ attempts to make creating jruby GUI's quite trivial.
 
 looks nice, though appears quite unmaintained.
 
@@ -94,7 +98,7 @@ h3. swiby
 
 "swiby":http://swiby.codehaus.org/
 
-looks unstable
+looks a bit unstable
 
 h3. glimmer
 

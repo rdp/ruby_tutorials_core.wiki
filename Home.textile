@@ -15,8 +15,10 @@ description and then write text as normal and surround code snippets with
 
 h3. Related links
 
-See some "related links":http://wiki.github.com/rdp/all_gems_rdocs/useful-links
+See some "related docu links":http://wiki.github.com/rdp/all_gems_rdocs/useful-links
 
 There is also  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming#Basic_Ruby that is quite useful.
+
+The "ruby talk faq":http://wiki.github.com/rdp/ruby_talk_faq/
 
 Feel free to update these pages as you wish.

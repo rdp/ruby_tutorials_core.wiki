@@ -1,11 +1,13 @@
-h1. how to do a simple query:
+h1. how to do a simple query (values)
+
+With the win32 registry, keys mean "subkey" (like a folder), and values mean "subentry" (like file).  This example shows how to look at values:
 
 <pre><code>
 require 'win32/registry'
 keyname= "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment"
 access = Win32::Registry::KEY_ALL_ACCESS
 Win32::Registry::HKEY_LOCAL_MACHINE.open(keyname, access) do |reg|; 
-  reg.each{|k, v| puts k, v}
+  reg.each{|k, v| puts k, v} # same as each_value
 end
 </code></pre>
 
@@ -20,6 +22,25 @@ FP_NO_HOST_CHECK
 HOME
 ...
 </code></pre>
+
+and this example shows you how to look at keys:
+
+<pre><code>
+require 'win32/registry'
+keyname= "SOFTWARE"
+access = Win32::Registry::KEY_ALL_ACCESS
+Win32::Registry::HKEY_LOCAL_MACHINE.open(keyname, access) do |reg|; 
+  reg.each_key{|k, v| puts k, v}
+end
+</code></pre>
+which results in 
+<pre>...
+Windows
+128883664814843750
+Windows 3.1 Migration Status
+128783367437500000
+WinPcap
+</pre>
 
 h1. Default tutorial
 
@@ -39,3 +60,5 @@ This code is given in the "registry.rb":http://rubydoc.ruby-forum.com/src/ruby_t
     reg.delete_key(name, true)                     # Delete a subkey recursively
   end
 </code></pre>
+
+Note that keys 

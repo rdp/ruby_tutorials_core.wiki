@@ -7,7 +7,7 @@ h3. FXRuby
 
 h3. qtRuby
 * QtRuby gives you Ruby bindings to the Qt toolkit (the one used in the KDE desktop system). 
-* Advantages: has a book.  Gets some rave reviews from ruby users.  Has qt designer for help designing.
+* Advantages: has a book.  Gets some rave reviews from ruby users.  Has qt designer for help designing http://wonko.com/post/a_brief_comparison_of_cross-platform_gui_toolkits_from_rubys_per.
 * Disadvantages: While a gem is available for the Windows installation,  only source code is available for other platforms.
 
 h3. Shoes

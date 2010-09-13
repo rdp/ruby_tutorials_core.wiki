@@ -20,6 +20,29 @@ or "another example":http://github.com/eventmachine/evma_httpserver/blob/master/
 
 h1. How to install different versions of gems depending on which version of ruby the installee is using.
 
-Here's an "example":http://github.com/mark-moseley/ruby-debug-ide/blob/master/ext/mkrf_conf.rb
-From "this thread":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/1f575f354beeba23
-see "also":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/6a03451af53fb853/5d402de5b0da1adf?lnk=raot&pli=1
+Here's an example: create file ext/mkrf_conf.rb
+<pre><code>
+  require 'rubygems'
+  require 'rubygems/command.rb'
+  require 'rubygems/dependency_installer.rb' 
+  begin
+    Gem::Command.build_args = ARGV
+    rescue NoMethodError
+  end 
+  inst = Gem::DependencyInstaller.new
+  begin
+    if RUBY_VERSION < "1.9"
+      inst.install "ruby-debug-base", "~> 0.10.3"
+    else
+      inst.install "ruby-debug-base19", "~> 0.11.24"
+    end
+    rescue
+      exit(1)
+  end 
+
+  f = File.open(File.join(File.dirname(__FILE__), "Rakefile"), "w")   # create dummy rakefile to indicate success
+  f.write("task :default\n")
+  f.close
+</code></pre>
+
+"description":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/6a03451af53fb853/5d402de5b0da1adf?lnk=raot&pli=1

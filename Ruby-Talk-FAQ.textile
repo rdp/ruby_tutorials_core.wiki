@@ -52,6 +52,12 @@ h3. What are closures?
 
 h3. Why does ruby's comparison with floats fail?
 
-* because floats are by default slightly "imprecise":http://www.ruby-forum.com/topic/202185#880610
+Example:
+
+<pre>
+>> (2.0-1.1) == 0.9
+=> false
+</pre>
+Why? Because floats are by default slightly "imprecise":http://www.ruby-forum.com/topic/202185#880610
 
 Note: this is not the first ruby faq.   Take a step back in history and see "the original":http://rubyhacker.com/clrFAQ.html

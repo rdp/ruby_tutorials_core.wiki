@@ -1,11 +1,1 @@
-h3. Various hooks
-
-Ruby has various hooks that are called, for example after the definition of a method (any method), #method_added is called.
-
-Other hooks:
-
-Module#append_features (when you--the local module you're in, is appended somewhere to some other module).
-
-Module#method_removed
-
-"here":http://www.nach-vorne.de/2007/3/18/list-of-callback-methods/ is a list of all of them.
+"moved here":http://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Callbacks

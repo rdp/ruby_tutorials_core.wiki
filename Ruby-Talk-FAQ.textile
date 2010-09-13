@@ -7,6 +7,7 @@ Welcome to the list of Frequently Asked Questions on the ruby-talk "mailing list
 "What is the best Ruby GUI framework":#ruby_guis?
 "What is the best editor for Ruby":#best_editor?
 "Ruby should do X!":#should_do_x
+"Why does ruby's comparison with floats fail?":#floats_imprecise
 
 h3(#best_practices). What are the ruby-talk best practices/guidelines?
 * Some "Ruby talk Posting Best Practices":http://blog.rubybestpractices.com/posts/jamesbritt/and_your_Mom_too.html
@@ -50,15 +51,69 @@ Instructions on "how to submit a patch":http://www.ruby-lang.org/en/community/ru
 h3. What are closures?
 * See "Closures in Ruby":http://innig.net/software/ruby/closures-in-ruby.rb
 
-h3. Why does ruby's comparison with floats fail?
+h3(#floats_imprecise). Why are ruby's floats imprecise?
 
-Example:
+Sometimes floats in Ruby do funky things.
+
+Example of odd behavior:
 
 <pre>
 >> (2.0-1.1) == 0.9
 => false
 </pre>
+
 Why? Because floats are by default slightly "imprecise":http://www.ruby-forum.com/topic/202185#880610
+
+This is not Ruby's fault, but floating point numbers in general suffer from this type of rounding error, because they're limited to x number of bytes, and, in general, cannot store decimal number perfectly.
+
+another example:
+
+<pre>
+>> 1.1
+=> 1.1
+> 0.9
+=> 0.9
+> 1.1-0.9
+=> 0.20000000000000007
+</pre>
+
+
+Your options when you run into this:
+* compare values by delta, example (from test/unit framework): <pre>assert_in_delta((1.1-0.9), 0.2, 0.0001) # passes</pre>
+* use BigDecimal
+
+<pre>
+>> require 'bigdecimal'
+>> (BigDecimal.new("1.1") - BigDecimal.new("0.9")) == 0.2
+=> true
+</pre>
+
+* use Rational 
+
+<pre>
+>> Rational(11, 10) - Rational(9, 10) # 11/10 - 9/10
+=> (1/5)
+>> Rational(11, 10) - Rational(9, 10) == 0.2
+=> true
+</pre>
+
+How can I make them pretty again, in 1.9.2+ ?
+
+<pre>
+class Float
+  def pretty_s
+    num = "%.12f" % self
+    num =~ /\..*?(0+)$/
+    num.sub!($1, '')
+    # might be like 2. at this point
+    num = num[0..-2] if num[-1] == '.'
+    num
+  end
+end
+p 1.1-0.9 # >> 0.20000000000000007
+p (1.1-0.9).pretty_s >> "0.2"
+p 2.0.pretty_s >> "2"
+</pre>
 
 h3(#gem_loading_fails_191). Gems fail to load in 1.9.1
 

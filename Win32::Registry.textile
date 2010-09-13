@@ -67,3 +67,10 @@ h1. Win32::Registry.create
  Win32::Registry::HKEY_LOCAL_MACHINE.create "software\\classes\\*\\shell\\abc"
 </code></pre>
 Note also that you can do nested creates, like "software\\classes\\*\\shell\\abc\\subdir\\subdir"
+
+h1. how to write default values:
+
+write default values (Default) by passing nil for the name, ex:
+<pre><code>
+  a.write_s nil, '"c:\abc def\" "%1"'
+</code></pre>

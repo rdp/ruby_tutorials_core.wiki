@@ -17,8 +17,6 @@ h3. Related links
 
 See some "related links":http://wiki.github.com/rdp/all_gems_rdocs/useful-links
 
-and a "java  tutorials":http://wiki.github.com/rogerdpack/java_code_tutorials page.
-
 There is also  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming#Basic_Ruby that is quite useful.
 
 Feel free to update these pages as you wish.

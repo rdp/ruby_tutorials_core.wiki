@@ -1,13 +1,41 @@
-h1. use like a generator
+h1. Description
 
-Enumerators are in 1.9 what generators were in 1.8 (in ruby core 1.8 there was a generator.rb file).
+An Enumerator is a way of running a block such that it can return several different values, but one at a time, pausing between each.
 
-They're related to blocks, but a little different.  They're something like frozen blocks.  In 1.8.6 there was also a Kernel#enum_for method, which is also related somehow.
+Here's an example
 
-This example requires >= 1.8.7 (possibly 1.9)
+<pre>
+block =  Enumerator.new {|g| g.yield 1; g.yield 2; g.yield 3}
+
+for item in block.next
+  puts item
+end
+
+</pre>
+
+In 1.8, this is accomplished by creating a continuation that iterates through the block. In 1.9, it is accomplished by creating a fiber underneath that iterates through the block (more efficient).
+
+1.9 also made enumerator's easier to create--the enumerators can take a block (as above), and the class is now a "root" class instead of being Enumerable::Enumerator.
+
+The Enumerator class in 1.9 replaces a "generator" class (require 'generator.rb') in 1.9 which did essentially the same thing as what the new Enumerator class does.
+
+h1. Kernel#enum_for
+
+Also recently added (1.8.7 on) was a Kernel#enum_for method, which basically creates an Enumerator instance around a method, and calls it one at a time, as above.
+
+Ex:
+
+<pre>
+a = File.open 'big', 'r'
+for line in a.enum_for(:each_line)
+ puts line # if you raise here you'll see that it doesn't read the whole file--it only reads it one line at a time.
+end
+</pre>
+
+h1. Example1
 
 <pre>require 'enumerator'
-
+# prime number generator
 y = Enumerator.new do |g|
   n = 2
   p = []
@@ -25,4 +53,10 @@ for i in 1..25
 end</pre>
 from: http://anthonylewis.com/2007/11/09/ruby-generators/
 
-In 1.9, ruby accomplishes the enumerator by using a fiber underneath.  I'm not sure how it is accomplished (though it is) in 1.8.7, but it is, as many methods "Return an enumerator if no block is given."
+h1. Chaining enumerators
+
+If you chain enumerators, it allows you to "flow through" 
+
+h1. Instant enumerators
+
+From 1.8.7 on, many methods "return an enumerator" if no block is given.  For 

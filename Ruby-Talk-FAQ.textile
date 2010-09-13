@@ -124,11 +124,12 @@ h4. Further reading
 
 h3(#gem_loading_fails_191). Gems fail to load in 1.9.1
 
-With 1.9.0 and 1.9.1, gem uses "gem_prelude" to load files from gems.  This sped things up quite a bit for startup time, but introduced a few subtle bugs with rubygems so was basically set to be used far less in 1.9.2.  It basically loaded the "lib" paths of each highest numbered gem to the require path.
+With 1.9.0 and 1.9.1, gem uses "gem_prelude" to load files from gems.  
+It basically (pre) loaded the "lib" paths of each highest numbered gem to your require path.
+This sped things up quite a bit for startup time, but introduced a few subtle bugs with rubygems so was set to be used far less in 1.9.2.
 
-In 1.9.2, if you ever do a @require 'rubygems'@ it reverts back to the normal "full" rubygems.  In 1.9.1 it reverts to "full" rubygems if you ever use a gem specific constant or method, like @Gem.xxx@ or @Gem::Dependency@
+In 1.9.2, it does not preload lib paths.  Instead, if you ever do a @require 'rubygems'@ it reverts back to the normal "full" rubygems (adding lib paths "on demand").  In 1.9.1 it also reverts to "full" rubygems, but only if you ever use a gem specific constant or method, like @Gem.xxx@ or @Gem::Dependency@, and it leaves the load path full of the old libs.
 
 In 1.9.1, if you want to avoid using the somewhat buggy gem_prelude, then run your script like @ruby --disable-gems script_name.rb@ and include the @require 'rubygems'@ line in your script, or upgrade to 1.9.2
-
 
 Note: this is not the first ruby faq.   Take a step back in history and see "the original":http://rubyhacker.com/clrFAQ.html

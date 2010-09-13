@@ -28,7 +28,8 @@ By default the "old" one click installer has the Tk binaries, however you'll sti
 
 If you're using the new "rubyinstaller" then for 1.8.6 this "might help":http://github.com/rdp/ruby_windows_tk or for 1.9 this "might help":http://github.com/rdp/tk_as_gem
 
-There's a precompiled gem which should work out-of-the-box: "tk-win":http://rubygems.org/gems/tk-win which includes sources and libraries directly from Hidetoshi NAGAI. 1.9 only.
+There's a precompiled gem which should work out-of-the-box: "tk-win":http://rubygems.org/gems/tk-win.
+It includes sources and libraries directly from Hidetoshi NAGAI. It's Ruby 1.9 only.
 
 You could also try the "ffi-tk":http://www.ruby-forum.com/topic/204303#new gem, or download "this":http://www.ruby-forum.com/topic/210186#new for 1.9 mingw users.
 

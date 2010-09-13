@@ -51,12 +51,12 @@ h3. Swing wrappers
 
 Ex: "Neurogami::SwingSet":http://neurogami.github.com/swingset
 
-h3. Eclipse GUI framework (swt) wrappers.
+h3. Eclipse GUI framework (swt) wrapper.
 
-* Advantages: Fairly mature, highly appropriate for building editors (of course).
+* Advantages: Fairly mature, great fit for building editors (of course).
 * Disadvantages: 
 
-A demo project using it pretty fully is "http://redcareditor.com"
+A demo project using it pretty complete is "http://redcareditor.com"
 
 h3. limelight
 

@@ -81,11 +81,12 @@ looks unstable
 
 h3. glimmer
 
-"glimmer":http://www.infoq.com/news/2008/02/glimmer-jruby-swt
+"glimmer":http://www.infoq.com/news/2008/02/glimmer-jruby-swt a wrapper for eclipse's swt
 
 h2. HTML related toolkits
 
 h3. Bowline
+
 "bowline":http://leadthinking.com/191-bowline-a-ruby-gui-framework
 
 h3. appcelerator

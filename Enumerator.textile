@@ -21,21 +21,26 @@ The Enumerator class in 1.9 replaces a "generator" class (require 'generator.rb'
 
 h1. Kernel#enum_for
 
-Also recently added (1.8.7 on) was a Kernel#enum_for method, which basically creates an Enumerator instance around a method, and calls it one at a time, as above.
+Also recently added (1.8.7 on) was a Kernel#enum_for method, which basically creates an Enumerator instance around a method call.
 
 Ex:
 
 <pre>
 a = File.open 'big', 'r'
-for line in a.enum_for(:each_line)
- puts line # if you raise here you'll see that it doesn't read the whole file--it only reads it one line at a time.
+for line in a.enum_for(:each_line) # same as a.each_line
+ puts line
 end
 </pre>
 
-h1. Example1
+The most common use for this appears to be creating ad_hoc map with index methods
+<pre>
+  %w(fun with enumerator).enum_for(:each_with_index).map { |value, i| "#{i+1}. #{value}" }
+</pre>
+from "here":http://www.strictlyuntyped.com/2008/09/ruby-187s-enumerator-class.html
+
+h1. Example: prime number generator
 
 <pre>require 'enumerator'
-# prime number generator
 y = Enumerator.new do |g|
   n = 2
   p = []
@@ -51,12 +56,12 @@ end
 for i in 1..25
   puts y.next
 end</pre>
-from: http://anthonylewis.com/2007/11/09/ruby-generators/
+from "here":http://anthonylewis.com/2007/11/09/ruby-generators/
 
 h1. Chaining enumerators
 
-If you chain enumerators, it allows you to "flow through" 
+If you chain enumerators, it allows the code to "flow through" the enumerators, in 1.9 at least,, thus allowing you to not have to generator huge arrays if you have lots of data, eating up all your RAM.
 
 h1. Instant enumerators
 
-From 1.8.7 on, many methods "return an enumerator" if no block is given.  For 
+From 1.8.7 on, many methods "return an enumerator" if no block is given.

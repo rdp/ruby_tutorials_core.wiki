@@ -27,7 +27,7 @@ and this example shows you how to look at keys:
 
 <pre><code>
 require 'win32/registry'
-keyname= "SOFTWARE"
+keyname= "SOFTWARE" # this isn't actually case sensitive, but hey
 access = Win32::Registry::KEY_ALL_ACCESS
 Win32::Registry::HKEY_LOCAL_MACHINE.open(keyname, access) do |reg|; 
   reg.each_key{|k, v| puts k, v}

@@ -1,0 +1,25 @@
+h1. use like a generator
+
+Enumerators are in 1.9 what generators were in 1.8 (in ruby core 1.8 there was a generator.rb file).
+
+They're related to blocks, but a little different.  They're something like frozen blocks.
+This example requires >= 1.8.7
+
+<pre>require 'enumerator'
+
+y = Enumerator.new do |g|
+  n = 2
+  p = []
+
+  while p.size < 100
+    if p.all? { |f| n % f != 0 }
+      g.yield n
+      p << n
+    end
+    n += 1
+  end
+end
+for i in 1..25
+  puts y.next
+end</pre>
+from: http://anthonylewis.com/2007/11/09/ruby-generators/

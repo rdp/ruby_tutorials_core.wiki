@@ -1,0 +1,9 @@
+h3. Various hooks
+
+Ruby has various hooks that are called, for example after the definition of a method (any method), #method_added is called.
+
+Other hooks:
+
+Module#append_features (when you--the local module you're in, is appended somewhere to some other module).
+
+Module#method_removed

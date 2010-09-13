@@ -50,6 +50,7 @@ h3. Swing wrappers
 * Disadvantages: Some wrappers libraries are a little rough
 
 Ex: "Neurogami::SwingSet":http://neurogami.github.com/swingset
+"simple swing circle with dots":http://www.ruby-forum.com/topic/211827#920652
 
 h3. Eclipse GUI framework (swt) wrapper.
 

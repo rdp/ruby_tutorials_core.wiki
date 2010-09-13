@@ -7,3 +7,5 @@ Other hooks:
 Module#append_features (when you--the local module you're in, is appended somewhere to some other module).
 
 Module#method_removed
+
+"here":http://www.nach-vorne.de/2007/3/18/list-of-callback-methods/ is a list of all of them.

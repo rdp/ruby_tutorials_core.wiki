@@ -1,24 +1,5 @@
-This project's focus is to contain code examples to help enrich the ri of the core classes--please add some and use them!
-
-See the list at the right for existing tutorials.
-
-Add new tutorials by creating a wiki page with the classes name.  The hopeis to have a high quality collection of core docs here to supplement the current core's rdocs, then every so often convert them all to a gem (for easy installation/ri access) or commit them into ruby core itself.
-
-To add a tutorial to an existing page  create a new section with an h1 header
-
-<pre>
-.h1 a descriptive title or ClassName.method_name
-
-description and then write text as normal and surround code snippets with
-</pre>
-&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;
-
-h3. Related links
-
 See some "related docu links":http://wiki.github.com/rdp/all_gems_rdocs/useful-links
 
-There is also  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming#Basic_Ruby that is quite useful.
+TODO add those links in somewhere
 
-The "ruby talk faq":http://wiki.github.com/rdp/ruby_talk_faq/
-
-Feel free to update these pages as you wish.
+The content has mostly been moved to the ruby  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming

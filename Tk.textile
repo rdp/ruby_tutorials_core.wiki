@@ -1,8 +1,12 @@
 h2. Documentation
 
-There's a pretty good tutorial "here":http://www.tutorialspoint.com/ruby/ruby_tk_guide.htm.
+* There's a pretty good tutorial "here":http://www.tutorialspoint.com/ruby/ruby_tk_guide.htm.
 
-You may also be able to comfortably read PerlTk's documentation as the Ruby bindings are said to be modeled after Perl's. After having introducted yourself to the concepts of Tk you should also be able to read TclTk's documenentation.
+* There are some pleasantly looking tutorials at "tkdocs.com":http://www.tkdocs.com/tutorial/index.html (it's not really Tk's official site).
+
+* After having introducted yourself to the concepts of Tk you should also be able to read "TclTk's official referece":http://www.tcl.tk/man/tcl8.5/TkCmd/contents.htm (this is also available as man pages on Unix or a CHM file on Windows).
+
+You may also be able to comfortably read PerlTk's documentation as the Ruby bindings are said to be modeled after Perl's.
 
 h2. Look and Feel
 
@@ -14,11 +18,7 @@ The "look and feel" of your Tk application depends on the version of the Tk libr
 
 h2. Availability
 
-If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/.if you're on windows.
-
-h2. Documentation
-
-There is documentation available on the "tk website itself":http://www.tkdocs.com/tutorial/index.html
+If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/ if you're on windows.
 
 h2. Alternatives
 

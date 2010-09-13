@@ -22,7 +22,7 @@ If the Tk toolkit isn't already installed on your system, you'll have to install
 
 If you built Ruby before having installed the Tk dev package, it's likely that it was built without Tk built in.  For 1.9 versions you might be able to get away with installing it "as a gem":http://github.com/rdp/tk_as_gem but your best bet is to install the tk dev package and reinstall Ruby so that it builds with the Tk bindings.
 
-h4. Windows
+h4(#windows). Windows
 
 By default the "old" one click installer has the Tk binaries, however you'll still need to install the Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/ .
 

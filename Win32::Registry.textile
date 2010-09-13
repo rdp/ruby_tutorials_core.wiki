@@ -75,3 +75,14 @@ write default values (Default) by passing nil for the name, ex:
 <pre><code>
   a.write_s nil, '"c:\abc def\" "%1"'
 </code></pre>
+
+h2. More complex example
+
+This code adds an option to the context menu with you right click on any file.
+
+<pre><code>
+name = Win32::Registry::HKEY_LOCAL_MACHINE.create "Software\\classes\\*\\shell\\open_with_arcadia"
+name.write_s nil, "play with arcadia"
+dir = Win32::Registry::HKEY_LOCAL_MACHINE.create "Software\\classes\\*\\shell\\open_with_arcadia\\command"
+dir.write_s nil, %!"#{ruby}" "#{arcadia}" "%1"!
+</code></pre>

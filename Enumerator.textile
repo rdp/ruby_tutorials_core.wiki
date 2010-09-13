@@ -60,8 +60,10 @@ from "here":http://anthonylewis.com/2007/11/09/ruby-generators/
 
 h1. Chaining enumerators
 
-If you chain enumerators, it allows the code to "flow through" the enumerators, in 1.9 at least,, thus allowing you to not have to generator huge arrays if you have lots of data, eating up all your RAM.
+If you chain enumerators, it allows the code to "flow through" the enumerators, theoretically enabling you to skip temporary array creation.  This is possible in 1.8 and 1.9 (see denumerator in the facets library), and http://redmine.ruby-lang.org/issues/show/707
+
+It is true that using generators in 1.8 is not efficient, because generators use continuations to work.
 
 h1. Instant enumerators
 
-From 1.8.7 on, many methods "return an enumerator" if no block is given.
+From 1.8.7 on, many methods "return an enumerator", from which you must call .each on.

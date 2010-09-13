@@ -1,0 +1,3 @@
+h3. popen3
+
+You'll notice there's IO.popen but not IO.popen3 --do a require 'open3' to get that one (like Open3.popen3).

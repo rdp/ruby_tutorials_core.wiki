@@ -66,18 +66,6 @@ Why? Because floats are by default slightly "imprecise":http://www.ruby-forum.co
 
 This is not Ruby's fault, but floating point numbers in general suffer from this type of rounding error, because they're limited to x number of bytes, and, in general, cannot store decimal number perfectly.
 
-another example:
-
-<pre>
->> 1.1
-=> 1.1 # in reality this probably doesn't equal exactly 1.1 deep down--but it's equal to 1.1's default so ruby 1.9.2 will display it as 1.1
-> 0.9
-=> 0.9
-> 1.1-0.9
-=> 0.20000000000000007 # now ruby 1.9.2 notices that "this 0.2 is not the same as the default float for 0.2" so it displays its full version to remind us of this fact.
-</pre>
-
-
 Your options when you run into this:
 * compare values by delta, example (from test/unit framework): <pre>assert_in_delta((1.1-0.9), 0.2, 0.0001) # passes</pre>
 * use BigDecimal
@@ -97,12 +85,23 @@ Your options when you run into this:
 => true
 </pre>
 
-How can I make them pretty (and misleading) again, in 1.9.2+ like they used to be?
+What's really going on here:
+
+<pre>
+>> 1.1
+=> 1.1 # in reality this probably doesn't equal exactly 1.1 deep down--but it's equal to 1.1's default so ruby 1.9.2 will display it as 1.1
+> 0.9
+=> 0.9
+> 1.1-0.9
+=> 0.20000000000000007 # now ruby 1.9.2 notices that "this 0.2 is not the same as the default float for 0.2" so it displays its full version to remind us of this fact.
+</pre>
+
+How can I make them pretty (misleadingly pretty) again, in 1.9.2+ like they used to be?
 
 <pre>
 class Float
   def pretty_s
-    num = "%.12f" % self
+    num = "%.12g" % self
     num =~ /\..*?(0+)$/
     num.sub!($1, '')
     # might be like 2. at this point

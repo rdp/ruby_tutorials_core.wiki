@@ -81,3 +81,5 @@ system "#{env} ./configure --with-ruby=#{with_ruby} --prefix=#{prefix_dir} #{oth
 h3. How to use a Rakefile instead of a Makefile
 
 By default if you list @gemspec.extensions = 'ext/extconf.rb'@ it will expect a Makefile to have been created, and run Make against it, at install time.  You can also list @gemspec.extensions = 'ext/mkrf_conf.rb'@ and it will run that, expect a Rakefile to have been created, and run rake against it.
+
+See also [[rubygems]] for gem plugin info

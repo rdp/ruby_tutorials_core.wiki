@@ -12,3 +12,5 @@ description and then write your text and surround your code with
 &lt;pre&gt;...&lt;/pre&gt;
 
 There are also the "core ri docs":http://rubydoc.ruby-forum.com , some "gem tutorials":http://wiki.github.com/rogerdpack/ruby_gem_code_tutorials , a "ruby talk faq":http://wiki.github.com/rogerdpack/ruby_faq and a "java  tutorials":http://wiki.github.com/rogerdpack/java_code_tutorials page.
+
+There is also  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming#Basic_Ruby that is quite useful.

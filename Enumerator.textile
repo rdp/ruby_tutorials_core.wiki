@@ -1,8 +1,35 @@
-h1. Description
+h1. Forms of Enumerator
 
-An Enumerator is a way of running a block such that it can yield a series of different values to another block.
+There are several different ways in which an Enumerator can be used:
+* As a proxy for "each"
+* As a source of values from a block
+* As an external iterator
 
-In its simplest form, it just yields the values directly into another block, and when that block returns the enumerator continues. Here is an example:
+h2. 1. As a proxy for "each"
+
+This is the first way of using Enumerator, introduced in ruby 1.8. It solves the following problem: Enumerable methods like #map and #select call #each on your object, but what if you want to iterate using some other method such as #each_byte?
+
+An Enumerator is a simple proxy object which takes a call to #each and redirects it to a different method on the underlying object.
+
+<pre>
+require 'enumerator'   # needed in ruby 1.8 only
+
+src = "hello"
+puts src.enum_for(:each_byte).map { |b| "%02x" % b }.join(" ")
+</pre>
+
+The call to 'enum_for' (or equivalently 'to_enum') creates the Enumerator proxy. It is a shorthand for the following:
+
+<pre>
+newsrc = Enumerable::Enumerator.new(src, :each_byte)
+puts newsrc.map { |b| "%02x" % b }.join(" ")
+</pre>
+
+In ruby 1.9, @Enumerable::Enumerator@ has changed to just @Enumerator@
+
+h2. 2. As a source of values from a block
+
+In ruby 1.9, Enumerator.new can instead take a block which is executed when #each is called, and directly yields the values.
 
 <pre>
 block =  Enumerator.new {|g| g.yield 1; g.yield 2; g.yield 3}
@@ -12,11 +39,28 @@ block.each do |item|
 end
 </pre>
 
-You either need ruby 1.9 for this, or ruby 1.8 with the facets library (lib/more/facets/enumerator.rb)
+"g << 1" is an alternative syntax for "g.yield 1"
 
-The Enumerator object is started with a call to #each, and it yields back into the caller. This form does not require any fancy language features such as continuations or fibers - think of "g.yield" as a wrapper around "blk.call".
+No fancy language features such as Fiber or Continuation are used, and this form of Enumerator is easily "retro-fitted to ruby 1.8":http://github.com/trans/facets/blob/master/lib/more/facets/enumerator.rb
 
-There is a subtly different way of invoking an Enumerator which switches flow of control back and forth: you "pull" values from it on request, rather than letting it "push" them to you.
+It is quite similar to creating your own object which yields values:
+
+<pre>
+block = Object.new
+def block.each
+  yield 1; yield 2; yield 3
+end
+
+block.each do |item|
+  puts item
+end
+</pre>
+
+However it also lays the groundwork for "lazy" evaluation of enumerables, described layer.
+
+h2. 3. As an external iterator
+
+ruby 1.9 also allows you turn an Enumerator around so that it becomes a "pull" source of values, sometimes known as "external iteration". Look carefully at the difference between this and the previous example:
 
 <pre>
 block =  Enumerator.new {|g| g.yield 1; g.yield 2; g.yield 3}
@@ -26,51 +70,84 @@ while item = block.next
 end
 </pre>
 
-This is implemented in ruby 1.9 using Fibers. It replaces a "Generator" class (require 'generator.rb') in 1.8 which did essentially the same thing, using Continuations.
+The flow of control switches back and forth, and the first time you call #next a Fiber is created which holds the state between calls. Therefore it is less efficient that iterating directly using #each.
 
-h1. Kernel#enum_for
+When you call #next and there are no more values, a @StopIteration@ exception is thrown. This is silently caught by the while loop. @StopIteration@ is a subclass of @IndexError@ which is a subclass of @StandardError@.
 
-Also recently added (1.8.7 on) was a Kernel#enum_for method, which basically creates an Enumerator instance around a method call.
-
-Ex:
+The nearest equivalent feature in ruby 1.8 is Generator, which was implemented using Continuations.
 
 <pre>
-a = File.open 'big', 'r'
-for line in a.enum_for(:each_line) # same as a.each_line
- puts line
+require 'generator'
+block = Generator.new {|g| g.yield 1; g.yield 2; g.yield 3}
+
+while block.next?
+  puts block.next
 end
 </pre>
 
-The most common use for this appears to be creating ad_hoc map with index methods
+h1. Lazy evaluation
+
+In an Enumerator with a block, the target being yielded to is passed as an explicit parameter. This makes it possible to set up a chain of method calls so that each value is passed left-to-right along the whole chain, rather than building up intermediate arrays of values at each step.
+
+A small sprinkling of magic enables this:
+
 <pre>
-  %w(fun with enumerator).enum_for(:each_with_index).map { |value, i| "#{i+1}. #{value}" }
-</pre>
-from "here":http://www.strictlyuntyped.com/2008/09/ruby-187s-enumerator-class.html
-
-h1. Example: prime number generator
-
-<pre>require 'enumerator'
-y = Enumerator.new do |g|
-  n = 2
-  p = []
-
-  while p.size < 100
-    if p.all? { |f| n % f != 0 }
-      g.yield n
-      p << n
+class Enumerator
+  def defer(&blk)
+    self.class.new do |y|
+      each do |*input|
+        blk.call(y, *input)
+      end
     end
-    n += 1
   end
 end
-for i in 1..25
-  puts y.next
-end</pre>
-from "here":http://anthonylewis.com/2007/11/09/ruby-generators/
+</pre>
 
-h1. Chaining enumerators
+This new method 'defer' can be used as a 'lazy' form of both select and map. Rather than building an array of values and returning that array at the end, it immediately yields each value. This means you start getting the answers sooner, and it will work with huge or even infinite lists. Example:
 
-If you chain enumerators, it allows the code to "flow through" the enumerators, theoretically enabling you to skip temporary array creation.  This is possible in 1.8 and 1.9 (see denumerator in the facets library), and http://redmine.ruby-lang.org/issues/show/707
+<pre>
+res = (1..1_000_000_000).to_enum.
+  defer { |out,inp| out.yield inp if inp % 2 == 0 }.   # like select
+  defer { |out,inp| out.yield inp+100 }.               # like map
+  take(10)
+p res
+</pre>
 
-h1. Instant enumerators
+Although we start with a list of a billion items, at the end we only use the first 10 values generated, so we stop iterating once this has been done.
 
-From 1.8.7 on, many methods "return an enumerator", from which you must call .each on.
+You can get the "same capability":http://github.com/trans/facets/blob/master/lib/core/facets/enumerable/defer.rb
+in ruby 1.8 using the "facets library.":http://facets.rubyforge.org/ For convenience it also provides a "Denumberable":http://github.com/trans/facets/blob/master/lib/core/facets/denumerable.rb module with lazy versions of familiar Enumerable methods such as map, select and reject.
+
+h1. Methods which return Enumerators
+
+From 1.8.7 on, many Enumerable methods will return an Enumerator if not given a block.
+
+<pre>
+>> a = ["foo","bar","baz"]
+=> ["foo", "bar", "baz"]
+>> b = a.each_with_index
+=> #<Enumerable::Enumerator:0xb7d7cadc>
+>> b.each { |args| p args }
+["foo", 0]
+["bar", 1]
+["baz", 2]
+=> ["foo", "bar", "baz"]
+>> 
+</pre>
+
+This can lead to somewhat odd behaviour - when you call #each on the object later, you have to provide it with the "right sort" of block.
+
+<pre>
+=> ["foo", "bar", "baz"]
+>> b = a.select
+=> #<Enumerable::Enumerator:0xb7d6cfb0>
+>> b.each { |arg| arg < "c" }
+=> ["bar", "baz"]
+>> 
+</pre>
+
+h1. More examples
+
+* "ticket 707":http://redmine.ruby-lang.org/issues/show/707
+* "enum_for":http://www.strictlyuntyped.com/2008/09/ruby-187s-enumerator-class.html in Strictly Untyped blog
+* "Generator":http://anthonylewis.com/2007/11/09/ruby-generators/ in Anthony Lewis' blog

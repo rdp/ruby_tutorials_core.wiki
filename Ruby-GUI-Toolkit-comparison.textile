@@ -49,6 +49,10 @@ h3. Swing wrappers
 * Advantages: Swing is built in to the JRI
 * Disadvantages: Some wrappers libraries are a little rough
 
+h3. Cheri
+
+Cheri is a jruby swing "builder framework":http://cheri.rubyforge.org/
+
 Ex: "Neurogami::SwingSet":http://neurogami.github.com/swingset
 "simple swing circle with dots":http://www.ruby-forum.com/topic/211827#920652
 

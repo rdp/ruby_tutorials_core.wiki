@@ -23,7 +23,7 @@ HOME
 
 h1. Default tutorial
 
-This code is given in the registry.rb file (doesn't show up in the normal rdocs for some reason)
+This code is given in the "registry.rb":http://rubydoc.ruby-forum.com/src/ruby_trunk/ext/dl/win32/lib/win32/registry.rb file (doesn't show up in the normal rdocs for some reason)
 <pre><code>
   Win32::Registry::HKEY_CURRENT_USER.open('SOFTWARE\foo') do |reg|
     value = reg['foo']                               # read a value

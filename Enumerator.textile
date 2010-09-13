@@ -115,8 +115,7 @@ p res
 
 Although we start with a list of a billion items, at the end we only use the first 10 values generated, so we stop iterating once this has been done.
 
-You can get the "same capability":http://github.com/trans/facets/blob/master/lib/core/facets/enumerable/defer.rb
-in ruby 1.8 using the "facets library.":http://facets.rubyforge.org/ For convenience it also provides a "Denumberable":http://github.com/trans/facets/blob/master/lib/core/facets/denumerable.rb module with lazy versions of familiar Enumerable methods such as map, select and reject.
+You can get the "same capability":http://github.com/trans/facets/blob/master/lib/core/facets/enumerable/defer.rb in ruby 1.8 using the "facets library.":http://facets.rubyforge.org/ For convenience it also provides a "Denumberable":http://github.com/trans/facets/blob/master/lib/core/facets/denumerable.rb module with lazy versions of familiar Enumerable methods such as map, select and reject.
 
 h1. Methods which return Enumerators
 

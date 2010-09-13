@@ -24,3 +24,5 @@ for i in 1..25
   puts y.next
 end</pre>
 from: http://anthonylewis.com/2007/11/09/ruby-generators/
+
+In 1.9, ruby accomplishes the enumerator by using a fiber underneath.  I'm not sure how it is accomplished (though it is) in 1.8.7, but it is, as many methods "Return an enumerator if no block is given."

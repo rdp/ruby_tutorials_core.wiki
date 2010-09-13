@@ -96,6 +96,8 @@ What's really going on here:
 => 0.20000000000000007 # now ruby 1.9.2 notices that "this 0.2 is not the same as the default float for 0.2" so it displays its full version to remind us of this fact.
 </pre>
 
+
+
 How can I make them pretty (misleadingly pretty) again, in 1.9.2+ like they used to be?
 
 <pre>
@@ -113,6 +115,11 @@ p 1.1-0.9 # >> 0.20000000000000007
 p (1.1-0.9).pretty_s # >> "0.2"
 p 2.0.pretty_s # >> "2"
 </pre>
+
+h4. Further reading
+
+* "classic article":http://docs.sun.com/source/806-3568/ncg_goldberg.html
+* "wikipedia":http://en.wikipedia.org/wiki/Floating_point#Accuracy_problems
 
 h3(#gem_loading_fails_191). Gems fail to load in 1.9.1
 

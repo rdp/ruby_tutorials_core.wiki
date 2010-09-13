@@ -70,11 +70,11 @@ another example:
 
 <pre>
 >> 1.1
-=> 1.1
+=> 1.1 # in reality this probably doesn't equal exactly 1.1 deep down--but it's equal to 1.1's default so ruby 1.9.2 will display it as 1.1
 > 0.9
 => 0.9
 > 1.1-0.9
-=> 0.20000000000000007
+=> 0.20000000000000007 # now ruby 1.9.2 notices that "this 0.2 is not the same as the default float for 0.2" so it displays its full version to remind us of this fact.
 </pre>
 
 
@@ -91,9 +91,9 @@ Your options when you run into this:
 * use Rational 
 
 <pre>
->> Rational(11, 10) - Rational(9, 10) # 11/10 - 9/10
+>> a = Rational(11, 10) - Rational(9, 10) # 11/10 - 9/10
 => (1/5)
->> _ == 0.2
+>> a == 0.2
 => true
 </pre>
 
@@ -111,8 +111,8 @@ class Float
   end
 end
 p 1.1-0.9 # >> 0.20000000000000007
-p (1.1-0.9).pretty_s >> "0.2"
-p 2.0.pretty_s >> "2"
+p (1.1-0.9).pretty_s # >> "0.2"
+p 2.0.pretty_s # >> "2"
 </pre>
 
 h3(#gem_loading_fails_191). Gems fail to load in 1.9.1

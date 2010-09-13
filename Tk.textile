@@ -4,7 +4,7 @@ h2. Documentation
 
 * There are some pleasantly looking tutorials at "tkdocs.com":http://www.tkdocs.com/tutorial/index.html (it's not really Tk's official site).
 
-* After having introducted yourself to the concepts of Tk you should also be able to read "TclTk's official referece":http://www.tcl.tk/man/tcl8.5/TkCmd/contents.htm (this is also available as man pages on Unix or a CHM file on Windows).
+* After having introducted yourself to the concepts of Tk you should also be able to read "TclTk's official referece":http://www.tcl.tk/man/tcl8.5/TkCmd/contents.htm (this is also available as man pages on Unix or a CHM file on Windows[4]).
 
 You may also be able to comfortably read PerlTk's documentation as the Ruby bindings are said to be modeled after Perl's.
 
@@ -20,6 +20,10 @@ h2. Availability
 
 If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/ if you're on windows.
 
+h3. Availability: for MS-WIndows
+
+Personal experience: I'm using RubyInstaller, and after installing ActiveState's package everything worked automatically just fine. Type @require 'tk'@ in your @irb@ to verify that your installation works.
+
 h2. Alternatives
 
 A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_talk_faq/ruby-gui-toolkit-comparison.
@@ -31,3 +35,5 @@ fn1. "on X-Window systems", to be exact.
 fn2. The Tile theming engine can be installed on older Tk 8.x libraries as well.
 
 fn3. Though you may have to "turn on" this feature(?).
+
+fn4. The ActiveState package for Windows, mentioned above, contains the documentation as a CHM file.

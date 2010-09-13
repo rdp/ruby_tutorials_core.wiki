@@ -47,3 +47,7 @@ Here's an example: create file ext/mkrf_conf.rb
 </code></pre>
 
 "description":http://groups.google.com/group/ruby-talk-google/browse_thread/thread/6a03451af53fb853/5d402de5b0da1adf?lnk=raot&pli=1
+
+h2. How to install a gem programmatically
+
+see above.

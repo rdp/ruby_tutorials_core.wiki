@@ -56,7 +56,7 @@ block.each do |item|
 end
 </pre>
 
-However it also lays the groundwork for "lazy" evaluation of enumerables, described layer.
+However it also lays the groundwork for "lazy" evaluation of enumerables, described later.
 
 h2. 3. As an external iterator
 

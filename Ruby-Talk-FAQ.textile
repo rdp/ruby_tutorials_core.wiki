@@ -18,7 +18,7 @@ h3(#ruby_to_exe). How do I convert a ruby script into a distributable executable
 
 h4. Windows
 
-* "Ocra":http://ocra.rubyforge.org/ is often recommended for Windows users. 
+* "Ocra":http://ocra.rubyforge.org/ is often recommended for Windows users "[1]":http://rubyonwindows.blogspot.com/2009/05/ocra-one-click-ruby-application-builder.html 
 * The older way is "rubyscript2exe", but this project is not updated for newer Ruby versions.  
 * exerb is also another windows packager.
 * All the cross platform ones also work with doze.

@@ -1,3 +1,10 @@
 Welcome to the ruby_code_tutorials wiki!
 
 Add in here to this wiki code tutorials under the appropriate class name.  The code will be periodically parsed out, packaged into a gem which you can install and then reference alongside the core classes by running gem server or "bdoc":http://github.com/manalang/bdoc
+
+To add a tutorial just create a new section with an h1 headers
+
+<pre>
+.h1 my section title
+</pre>
+and then write your text and surround your code with &lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;

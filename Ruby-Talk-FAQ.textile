@@ -93,11 +93,11 @@ Your options when you run into this:
 <pre>
 >> Rational(11, 10) - Rational(9, 10) # 11/10 - 9/10
 => (1/5)
->> Rational(11, 10) - Rational(9, 10) == 0.2
+>> _ == 0.2
 => true
 </pre>
 
-How can I make them pretty again, in 1.9.2+ ?
+How can I make them pretty (and misleading) again, in 1.9.2+ like they used to be?
 
 <pre>
 class Float

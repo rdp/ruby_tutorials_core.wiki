@@ -1,4 +1,10 @@
-There's a pretty good tutorial "here":http://www.tutorialspoint.com/ruby/ruby_tk_guide.htm
+h2. Documentation
+
+There's a pretty good tutorial "here":http://www.tutorialspoint.com/ruby/ruby_tk_guide.htm.
+
+You may also be able to comfortably read PerlTk's documentation as the Ruby bindings are said to be modeled after Perl's. After having introducted yourself to the concepts of Tk you should also be able to read TclTk's documenentation.
+
+h2. Look and Feel
 
 The "look and feel" of your Tk application depends on the version of the Tk library your Ruby interpreter is linked against:
 
@@ -6,7 +12,13 @@ The "look and feel" of your Tk application depends on the version of the Tk libr
 
 * Tk 8.5 and above look more modern. It is shipped with the Tile theming engine[2], and widgets now look native to the hosting platform[3]. On Unix-based systems outline fonts are now used.
 
-A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_faq/ruby-gui
+h2. Availability
+
+If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/.
+
+h2. Alternatives
+
+A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_faq/ruby-gui.
 
 notextile. <hr>
 

@@ -36,6 +36,10 @@ h3. ruby cocoa
 * Advantages: well integrated with macRuby, good balance between power and ease of coding.  Good support for testing.
 * Disadvantages: OS X only
 
+h2. Winforms toolkits
+
+Using the ironRuby interperter you have the full .net platform, meaning you can code Winforms and WPF(I have only tried Winforms). It is potentially cross platform since the mono platform exist
+
 h2. Jruby toolkits
 
 ** Note that you can use the "Rawr":http://rawr.rubyforge.org  tool to cross-platform package any jruby application so that it includes all the code plus JRuby.  The only real external dependency when using jruby+rawr is Java.  Also working with jruby might integrate well with editing using NetBeans editor.

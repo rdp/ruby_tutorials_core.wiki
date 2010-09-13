@@ -14,11 +14,11 @@ The "look and feel" of your Tk application depends on the version of the Tk libr
 
 h2. Availability
 
-If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/.
+If the Tk toolkit isn't already installed on your system, you'll have to install it. You may use your system's "package manager" for this. You may also download your Tk toolkit from "ActiveState":http://www.activestate.com/activetcl/.if you're on windows.
 
 h2. Alternatives
 
-A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_faq/ruby-gui.
+A few more gui toolkits are compared "here":http://wiki.github.com/rdp/ruby_talk_faq/ruby-gui-toolkit-comparison.
 
 notextile. <hr>
 

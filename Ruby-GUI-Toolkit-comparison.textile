@@ -1,1 +1,1 @@
-This page has [[http://en.wikibooks.org/wiki/Ruby_Programming/GUI_Toolkit_Modules|Moved]].
+This page has [[moved|http://en.wikibooks.org/wiki/Ruby_Programming/GUI_Toolkit_Modules]]

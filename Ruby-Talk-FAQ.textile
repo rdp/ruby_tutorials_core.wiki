@@ -9,6 +9,7 @@ Welcome to the list of Frequently Asked Questions on the ruby-talk "mailing list
 "Ruby should do X!":#should_do_x
 "Why does ruby's comparison with floats fail?":#floats_imprecise
 "gems fail to load in 1.9.1":#gem_loading_fails_191
+"unicode characters are not found by \w in 1.9":#unicode_not_found
 
 h3(#best_practices). What are the ruby-talk best practices/guidelines?
 * Some "Ruby talk Posting Best Practices":http://blog.rubybestpractices.com/posts/jamesbritt/and_your_Mom_too.html
@@ -133,3 +134,7 @@ In 1.9.2, it does not preload lib paths.  Instead, if you ever do a @require 'ru
 In 1.9.1, if you want to avoid using the somewhat buggy gem_prelude, then run your script like @ruby --disable-gems script_name.rb@ and include the @require 'rubygems'@ line in your script, or upgrade to 1.9.2
 
 Note: this is not the first ruby faq.   Take a step back in history and see "the original":http://rubyhacker.com/clrFAQ.html
+
+h3(#unicode_not_found). non ascii unicode characters are not found by \w in 1.9.1p378+ and 1.9.2
+
+see http://stackoverflow.com/questions/3576232/how-to-match-unicode-words-with-ruby-1-9/3576341#3576341

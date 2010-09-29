@@ -123,6 +123,12 @@ h4. Further reading
 * "classic article":http://docs.sun.com/source/806-3568/ncg_goldberg.html
 * "wikipedia":http://en.wikipedia.org/wiki/Floating_point#Accuracy_problems
 
+h3(#unicode_not_found). non ascii unicode characters are not found by \w in 1.9.1p378+ and 1.9.2
+
+Basically at a certain patch level of 1.9.1, \w was set to *no longer* match unicode characters, because the core developers were concerned that this was not what people expected from \w.
+
+see [[this link|http://stackoverflow.com/questions/3576232/how-to-match-unicode-words-with-ruby-1-9/3576341]]
+
 h3(#gem_loading_fails_191). Gems fail to load in 1.9.1
 
 With 1.9.0 and 1.9.1, gem uses "gem_prelude" to load files from gems.  
@@ -133,8 +139,5 @@ In 1.9.2, it does not preload lib paths.  Instead, if you ever do a @require 'ru
 
 In 1.9.1, if you want to avoid using the somewhat buggy gem_prelude, then run your script like @ruby --disable-gems script_name.rb@ and include the @require 'rubygems'@ line in your script, or upgrade to 1.9.2
 
+
 Note: this is not the first ruby faq.   Take a step back in history and see "the original":http://rubyhacker.com/clrFAQ.html
-
-h3(#unicode_not_found). non ascii unicode characters are not found by \w in 1.9.1p378+ and 1.9.2
-
-see http://stackoverflow.com/questions/3576232/how-to-match-unicode-words-with-ruby-1-9/3576341#3576341

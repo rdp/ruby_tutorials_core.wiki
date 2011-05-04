@@ -11,7 +11,7 @@ Welcome to the list of Frequently Asked Questions on the ruby-talk "mailing list
 "gems fail to load in 1.9.1":#gem_loading_fails_191
 "unicode characters are not found by \w in 1.9":#unicode_not_found
 
-h3(#best_practices). What are the ruby-talk best practices/guidelines?
+h3. <a name="best_practices"></a>What are the ruby-talk best practices/guidelines?
 * Some "Ruby talk Posting Best Practices":http://blog.rubybestpractices.com/posts/jamesbritt/and_your_Mom_too.html
 
 h3. I have a question about Ruby-on-Rails, Watir, or some other framework written in Ruby.

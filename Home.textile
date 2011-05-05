@@ -1,5 +1,1 @@
-See some "related docu links":http://wiki.github.com/rdp/all_gems_rdocs/useful-links
-
-TODO add those links in somewhere
-
-The content has mostly been moved to the ruby  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming
+The content from this github wiki has mostly been moved to the ruby  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming

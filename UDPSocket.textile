@@ -1,1 +1,1 @@
-"moved here":http://wiki.github.com/rdp/ruby_tutorials_core/udpsocket
+"here":http://en.wikibooks.org/wiki/Ruby_Programming/Reference/Objects/Socket#UDP_Socket_Example

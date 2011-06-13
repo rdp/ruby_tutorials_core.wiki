@@ -1,1 +1,3 @@
 The content from this github wiki has mostly been moved to the ruby  "wikibook":http://en.wikibooks.org/wiki/Ruby_Programming
+
+Though they [[Ruby-Talk-FAQ]] is still centered here.

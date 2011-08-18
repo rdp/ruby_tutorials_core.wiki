@@ -17,7 +17,7 @@ h3. <a name="best_practices"></a>What are the ruby-talk best practices/guideline
 h3. I have a question about Ruby-on-Rails, Watir, or some other framework written in Ruby.
 * You will most likely get a more qualified response from the project-specific mailing lists or forums than on the ruby-talk mailing list. The ruby-talk mailing list focuses on the Ruby programming language itself. Check the projects homepage for details about where to get help.
 
-h3(#ruby_to_exe). How do I convert a ruby script into a distributable executable?
+h3. <a name="ruby_to_exe"/>How do I convert a ruby script into a distributable executable?
 
 h4. Windows
 

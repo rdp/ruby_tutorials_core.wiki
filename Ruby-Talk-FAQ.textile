@@ -105,9 +105,7 @@ How can I make them pretty (misleadingly pretty) again, in 1.9.2+ like they used
 class Float
   def pretty_s
     num = "%.12g" % self
-    if num =~ /\..*?(0+)$/
-      num.sub!($1, '')
-    end
+    num.sub!(/\.(.*?)0+$/,".$1")
     # might be like 2. at this point
     num = num[0..-2] if num[-1] == '.'
     num

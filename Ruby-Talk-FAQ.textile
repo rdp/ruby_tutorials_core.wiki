@@ -31,6 +31,7 @@ h4. Cross platform
 * "AllInOneRuby":http://www.erikveen.dds.nl/allinoneruby/
 * "crate" is cross platform (and often recommended for linux) ["1":http://www.ruby-forum.com/topic/190656 "2":http://www.ruby-forum.com/topic/166229]. 
 * "rawr":http://rawr.rubyforge.org/ is a distributor for jruby.  
+* "rb2exe":https://github.com/loureirorg/rb2exe
 * Source code: If you just wish to distribute your ruby code to other developers then you could also  distribute it as a gem.
 * Shoes (somewhat unmaintained GUI framework) allows packaging distributables for each OS.
 

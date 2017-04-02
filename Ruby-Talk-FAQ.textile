@@ -17,7 +17,7 @@ h3. <a name="best_practices"></a>What are the ruby-talk best practices/guideline
 h3. I have a question about Ruby-on-Rails, Watir, or some other framework written in Ruby.
 * You will most likely get a more qualified response from the project-specific mailing lists or forums than on the ruby-talk mailing list. The ruby-talk mailing list focuses on the Ruby programming language itself. Check the projects homepage for details about where to get help.
 
-h3. <a name="ruby_to_exe"/>How do I convert a ruby script into a distributable executable?
+h3. <a name="ruby_to_exe"></a>How do I convert a ruby script into a distributable executable?
 
 h4. Windows
 
@@ -38,15 +38,15 @@ h4. Cross platform
 h3. Is there an updated One Click Installer for Windows users?
 * "Ruby Installer":http://rubyinstaller.org/ is the successor to the One-Click Installer. Release candidates of newer Ruby versions are available for download. While they are not directly compatible with the old One-Click Installer, they are generally stable for most uses.
 
-h3(#best_editor). What is the best editor for Ruby?
+h3. <a name="best_editor"></a> What is the best editor for Ruby?
 * "see this thread":http://www.ruby-forum.com/topic/183762
 
 "here":https://spreadsheets.google.com/ccc?key=0Al_hzYODcgxwdG9tUFhqcVVoUDVaLTlqT2YtNjV1N0E&hl=en is a list comparing some
 
-h3(#ruby_guis). What is the best Ruby GUI framework?
+h3. <a name="ruby_guis"></a> What is the best Ruby GUI framework?
 * See the "Ruby GUI comparison":http://wiki.github.com/rdp/ruby_talk_faq/ruby-gui-toolkit-comparison
 
-h3(#should_do_x). Ruby should do X!
+h3. <a name="should_do_x"></a>. Ruby should do X!
 * Please read "this post":http://onestepback.org/index.cgi/Tech/Ruby/WritingRcrs.rdoc for an intro to writing RCR's.  I would note that the latest way to submit an RCR is to just submit it to the ruby-core mailing list and/or create a RedMine ticket.  Typically I would recommend discussing it on ruby-talk first, as well.
 
 Instructions on "how to submit a patch":http://www.ruby-lang.org/en/community/ruby-core/
@@ -54,7 +54,7 @@ Instructions on "how to submit a patch":http://www.ruby-lang.org/en/community/ru
 h3. What are closures?
 * See "Closures in Ruby":http://innig.net/software/ruby/closures-in-ruby.rb
 
-h3(#floats_imprecise). Why are ruby's floats imprecise?
+h3. <a name="floats_imprecise"></a> Why are ruby's floats imprecise?
 
 Sometimes floats in Ruby do funky things.
 
@@ -124,13 +124,13 @@ h4. Further reading
 * "classic article":http://docs.sun.com/source/806-3568/ncg_goldberg.html
 * "wikipedia":http://en.wikipedia.org/wiki/Floating_point#Accuracy_problems
 
-h3(#unicode_not_found). non ascii unicode characters are not found by \w in 1.9.1p378+ and 1.9.2
+h3. <a name="unicode_not_found"></a> non ascii unicode characters are not found by \w in 1.9.1p378+ and 1.9.2
 
 Basically at a certain patch level of 1.9.1, \w was set to *no longer* match unicode characters, because the core developers were concerned that this was not what people expected from \w.
 
 see [[this link|http://stackoverflow.com/questions/3576232/how-to-match-unicode-words-with-ruby-1-9/3576341]]
 
-h3(#gem_loading_fails_191). Gems fail to load in 1.9.1
+h3. <a name="gem_loading_fails_191"></a> Gems fail to load in 1.9.1
 
 With 1.9.0 and 1.9.1, gem uses "gem_prelude" to load files from gems.  
 It basically (pre) loaded the "lib" paths of each highest numbered gem to your require path.
